@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>补强手册 · 养成规划 v2</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+SC:wght@400;600;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0b0a; --panel:#15120f;
+  --gold:#e2a751; --gold-hi:#f6d79a; --ember:#c8452e; --jade:#59a58c; --steel:#8a949c;
+  --line:rgba(226,167,81,.16); --txt:#e9e1d4; --dim:#9c9282;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--txt);
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;transition:background .4s;
+  background:
+    radial-gradient(900px 600px at 10% -6%, rgba(200,69,46,.18), transparent 62%),
+    radial-gradient(900px 720px at 96% 8%, rgba(226,167,81,.14), transparent 60%),
+    radial-gradient(760px 620px at 55% 108%, rgba(89,165,140,.08), transparent 62%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#glow{position:fixed;width:520px;height:520px;left:0;top:0;margin:-260px 0 0 -260px;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(226,167,81,.12),transparent 62%);transition:opacity .5s;opacity:0}
+h1,h2,h3,h4,.display{font-family:"ZCOOL XiaoWei","Noto Serif SC","Songti SC","STSong",serif;font-weight:400}
+.numb{font-family:"Bebas Neue","DIN Alternate","Arial Narrow",Impact,sans-serif;font-weight:400;letter-spacing:.03em}
+.wrap{width:min(1180px,92vw);margin:0 auto;position:relative;z-index:1}
+.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:70;backdrop-filter:blur(14px);background:rgba(12,11,10,.76);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:24px;height:58px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav .brand{font-size:12px;letter-spacing:.28em;color:var(--gold);white-space:nowrap}
+.nav a{font-size:12.5px;letter-spacing:.16em;color:var(--dim);text-decoration:none;white-space:nowrap;transition:.25s}
+.nav a:hover{color:var(--gold-hi)}
+.nav-prog{display:flex;align-items:center;gap:8px;margin-left:auto;white-space:nowrap;font-size:12px;color:var(--dim);letter-spacing:.06em}
+.nav-prog svg{width:26px;height:26px;transform:rotate(-90deg)}
+.nav-prog circle{fill:none;stroke-width:3}
+.nav-prog .bg{stroke:rgba(255,255,255,.1)}
+.nav-prog .fg{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:94.2;stroke-dashoffset:94.2;transition:stroke-dashoffset .6s cubic-bezier(.2,.7,.2,1)}
+
+/* hero */
+.hero{position:relative;padding:92px 0 70px;min-height:90vh;display:flex;align-items:center;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center}
+.hero-ghost{position:absolute;right:1.5vw;top:50%;transform:translateY(-50%);
+  font-family:"ZCOOL XiaoWei",serif;font-size:clamp(190px,30vw,460px);line-height:.82;
+  color:transparent;-webkit-text-stroke:1px rgba(226,167,81,.12);
+  writing-mode:vertical-rl;pointer-events:none;user-select:none;z-index:-1}
+.kicker{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.34em;color:var(--gold);margin:0 0 22px}
+.kicker::before{content:"";width:46px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.hero h1{margin:0;font-size:clamp(56px,9vw,124px);line-height:1;letter-spacing:.06em;
+  background:linear-gradient(160deg,#fff4de 4%,var(--gold-hi) 34%,var(--gold) 72%,#96662a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 40px rgba(226,167,81,.16))}
+.hero .sub{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0 0;font-size:clamp(15px,1.8vw,20px);letter-spacing:.24em;color:#d9c9a9}
+.hero .sub i{width:5px;height:5px;background:var(--ember);transform:rotate(45deg);display:inline-block;box-shadow:0 0 10px var(--ember)}
+.hero .lead{margin:24px 0 0;max-width:560px;color:var(--dim);font-size:15px;letter-spacing:.04em}
+.hero .lead b{color:var(--gold-hi);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.chip{display:flex;flex-direction:column;gap:2px;padding:11px 18px 9px;min-width:110px;border:1px solid var(--line);border-radius:8px;
+  background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,0));transition:.3s}
+.chip:hover{border-color:rgba(226,167,81,.55);transform:translateY(-2px)}
+.chip small{font-size:10.5px;letter-spacing:.16em;color:var(--dim)}
+.chip b{white-space:nowrap;font-size:24px;line-height:1.05;color:var(--gold-hi)}
+.chip b em{font-style:normal;font-size:13px;color:var(--dim);letter-spacing:.05em;margin-left:3px}
+.hero-art{position:relative;display:grid;place-items:center}
+.hero-art svg{width:min(430px,100%);height:auto;overflow:visible}
+.ring-spin{transform-origin:160px 160px;animation:spin 52s linear infinite}
+.ring-spin.rev{animation-direction:reverse;animation-duration:74s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.crest-core{filter:drop-shadow(0 0 18px rgba(226,167,81,.45));animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.86}50%{opacity:1}}
+
+/* section head */
+.sec{padding:76px 0 0}
+.sec-head{display:flex;align-items:flex-end;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px;flex-wrap:wrap}
+.sec-num{font-family:"Bebas Neue",sans-serif;font-size:42px;line-height:.9;color:transparent;-webkit-text-stroke:1px var(--gold);opacity:.7}
+.sec-head h2{margin:0;font-size:clamp(26px,3.6vw,38px);letter-spacing:.12em}
+.sec-head p{margin:0 0 5px auto;color:var(--dim);font-size:12.5px;letter-spacing:.08em}
+.sec-note{color:var(--dim);font-size:13px;letter-spacing:.04em;margin:0 0 26px;padding-left:14px;border-left:2px solid rgba(226,167,81,.35)}
+.sec-note b{color:var(--gold-hi);font-weight:600}
+.orn{display:flex;align-items:center;gap:10px;margin:0 0 28px;color:rgba(226,167,81,.5)}
+.orn::before,.orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(226,167,81,.35),transparent)}
+.orn span{font-size:11px;letter-spacing:.4em}
+
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filters button,.tabbar button{
+  font-family:"Noto Serif SC",serif;font-size:12.5px;letter-spacing:.12em;color:var(--dim);cursor:pointer;
+  padding:7px 15px;border-radius:99px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);transition:.25s}
+.filters button:hover,.tabbar button:hover{color:var(--gold-hi);border-color:rgba(226,167,81,.5)}
+.filters button.on,.tabbar button.on{color:#1a1208;background:linear-gradient(140deg,var(--gold-hi),var(--gold));border-color:transparent;font-weight:600;box-shadow:0 8px 22px -10px rgba(226,167,81,.7)}
+
+/* tiers */
+.tier{display:grid;grid-template-columns:118px 1fr;gap:22px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.06);--c:var(--gold);transition:opacity .35s}
+.tier.hide{display:none}
+.tier-l{display:flex;flex-direction:column;gap:4px}
+.tier-letter{font-family:"Bebas Neue",sans-serif;font-size:62px;line-height:.82;color:var(--c);text-shadow:0 0 26px color-mix(in srgb,var(--c) 45%,transparent)}
+.tier-l small{font-size:11.5px;letter-spacing:.14em;color:var(--dim)}
+.tier-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.sys{position:relative;padding:15px 17px;border-radius:10px;cursor:pointer;
+  background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,0));border:1px solid rgba(255,255,255,.07);transition:.3s}
+.sys:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:0 14px 34px -20px var(--c)}
+.sys.hide{display:none}
+.sys h3{margin:0 0 3px;font-size:19px;letter-spacing:.1em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#f2e7d3}
+.sys h3 .ico{font-size:19px;color:var(--c)}
+.sys p{margin:0;font-size:13px;line-height:1.62;color:var(--dim)}
+.sys .xnote{max-height:0;overflow:hidden;opacity:0;transition:.45s cubic-bezier(.2,.7,.2,1);font-size:12.5px;color:#c3b7a3;border-top:0 dashed rgba(226,167,81,.3);padding-top:0}
+.sys.open{border-color:var(--c);background:linear-gradient(160deg,rgba(226,167,81,.09),rgba(255,255,255,0))}
+.sys.open .xnote{max-height:220px;opacity:1;padding-top:10px;margin-top:10px;border-top-width:1px}
+.sys .more{position:absolute;right:14px;bottom:12px;font-size:10px;letter-spacing:.14em;color:rgba(226,167,81,.55)}
+.sys.open .more{opacity:0}
+.tag{font-family:"Noto Serif SC",serif;font-size:10px;font-weight:400;letter-spacing:.1em;padding:1px 7px;border-radius:99px;border:1px solid var(--ember);color:#ff9d86;white-space:nowrap}
+.tag.gold{border-color:var(--gold);color:var(--gold-hi)}
+
+/* core cards */
+.core-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.core{position:relative;padding:30px 28px 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(165deg,rgba(29,24,19,.96),rgba(14,12,10,.92));transition:border-color .35s,transform .35s}
+.core:hover{border-color:rgba(226,167,81,.45);transform:translateY(-3px)}
+.core::before{content:attr(data-idx);position:absolute;right:12px;top:-16px;font-family:"Bebas Neue",sans-serif;font-size:136px;line-height:1;color:rgba(226,167,81,.075);pointer-events:none}
+.core::after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.45}
+.core-art{position:absolute;right:-26px;bottom:-30px;width:190px;height:190px;color:rgba(226,167,81,.1);pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.core h3{margin:0;font-size:clamp(24px,3vw,30px);letter-spacing:.14em;display:flex;align-items:center;gap:12px}
+.core h3 .ico{font-size:30px;color:var(--gold)}
+.core .verdict{display:inline-block;margin:10px 0 16px;font-size:12.5px;letter-spacing:.12em;color:var(--gold-hi);border-left:2px solid var(--ember);padding:2px 0 2px 10px;background:linear-gradient(90deg,rgba(200,69,46,.14),transparent)}
+.core ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;position:relative;z-index:1}
+.core li{position:relative;padding-left:19px;font-size:14.5px;line-height:1.68;color:#d8cebd}
+.core li::before{content:"◆";position:absolute;left:0;top:1px;font-size:10px;color:var(--gold)}
+.core li em{font-style:normal;color:var(--gold-hi);font-weight:600}
+
+/* pips */
+.pips{display:flex;align-items:center;gap:9px;margin:14px 0 4px;flex-wrap:wrap}
+.pip{width:22px;height:22px;border-radius:50%;border:1px solid rgba(226,167,81,.5);cursor:pointer;transition:.25s;position:relative;background:transparent;padding:0}
+.pip::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--gold);opacity:0;transform:scale(.4);transition:.3s}
+.pip.on{box-shadow:0 0 14px rgba(226,167,81,.55);border-color:var(--gold-hi)}
+.pip.on::after{opacity:1;transform:scale(1)}
+.pip:hover{border-color:var(--gold-hi)}
+.pips .plab{font-size:11px;letter-spacing:.1em;color:var(--dim)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.stat{padding:26px 24px;border-radius:14px;border:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(170deg,rgba(255,255,255,.045),rgba(255,255,255,0) 70%);display:flex;flex-direction:column;transition:.35s}
+.stat:hover{border-color:rgba(226,167,81,.35);transform:translateY(-2px)}
+.stat .s-name{font-size:12px;letter-spacing:.24em;color:var(--dim);display:flex;align-items:center;gap:8px}
+.stat .s-target{font-size:clamp(44px,5.4vw,62px);line-height:1.02;margin:4px 0 2px;color:var(--gold-hi);text-shadow:0 0 34px rgba(226,167,81,.25)}
+.stat .s-target em{font-style:normal;font-size:13px;letter-spacing:.1em;color:var(--gold)}
+.stat .s-now{font-size:12px;letter-spacing:.1em;color:var(--dim);margin-top:8px}
+.stat .s-now b{font-family:"Bebas Neue",sans-serif;font-size:22px;color:#cfc5b4;letter-spacing:.03em;margin-left:4px}
+.stat .s-note{font-size:12.5px;color:#c9a07f;margin:0 0 14px;letter-spacing:.04em}
+.stat .s-note.warn{color:#ff9d86}
+.stat ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px dashed rgba(226,167,81,.22);display:grid;gap:7px}
+.stat li{font-size:13.5px;line-height:1.55;color:#cfc5b4;padding-left:14px;position:relative}
+.stat li::before{content:"+";position:absolute;left:0;top:0;color:var(--jade);font-family:"Bebas Neue",sans-serif;font-size:15px}
+.stat li b{color:var(--gold-hi);font-weight:600}
+
+/* ladder */
+.ladder{margin-top:20px;padding:24px 24px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(160deg,rgba(226,167,81,.07),rgba(255,255,255,.015))}
+.lad-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;align-items:center}
+.lad-tabs .ttl{font-size:12px;letter-spacing:.18em;color:var(--dim);margin-right:8px}
+.lad-row{display:grid;grid-template-columns:64px 1fr 130px;gap:14px;align-items:center;padding:9px 0}
+.lad-row .lab{font-size:12px;letter-spacing:.14em;color:var(--dim)}
+.lad-track{height:12px;border-radius:99px;background:rgba(255,255,255,.055);overflow:hidden;position:relative}
+.lad-track i{display:block;height:100%;border-radius:99px;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1);
+  background:linear-gradient(90deg,rgba(226,167,81,.35),var(--gold-hi));box-shadow:0 0 18px rgba(226,167,81,.4)}
+.lad-row.long .lad-track i{background:linear-gradient(90deg,rgba(200,69,46,.45),#f0a05c)}
+.lad-row.long .lad-track i{box-shadow:0 0 18px rgba(240,160,92,.4)}
+.lad-row .val{text-align:right;font-size:24px;color:var(--gold-hi);line-height:1}
+.lad-foot{font-size:12px;color:var(--dim);margin:8px 0 0;letter-spacing:.04em}
+
+/* tables */
+.tables{margin-top:18px}
+.tabbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.tabbar .ttl{font-size:12px;letter-spacing:.18em;color:var(--dim);margin-right:6px}
+.tbl{border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;margin-bottom:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008))}
+.tbl.hide{display:none}
+.tbl-head{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bottom:1px solid rgba(226,167,81,.18);
+  background:linear-gradient(90deg,rgba(226,167,81,.1),transparent)}
+.tbl-head .ico{font-size:20px;color:var(--gold)}
+.tbl-head h3{margin:0;font-size:21px;letter-spacing:.12em}
+.tbl-head .range{margin-left:auto;font-size:12.5px;letter-spacing:.08em;color:var(--dim);text-align:right}
+.tbl-head .range b{color:var(--gold-hi);font-weight:600}
+.tbl-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{text-align:left;font-family:"Noto Serif SC",serif;font-weight:400;font-size:11.5px;letter-spacing:.18em;color:var(--dim);
+  padding:11px 20px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.2)}
+td{padding:12px 20px;font-size:13.5px;line-height:1.55;color:#d3c9b8;border-bottom:1px solid rgba(255,255,255,.045);vertical-align:top}
+tbody tr{transition:background .25s}
+tbody tr:hover{background:rgba(226,167,81,.055)}
+tbody tr:last-child td{border-bottom:none}
+td.src{color:#efe4d0;width:26%;font-weight:600;letter-spacing:.02em}
+td.val{width:20%;white-space:nowrap}
+td.val b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:19px;letter-spacing:.03em;color:var(--gold-hi)}
+td.val .nw{color:#b7ad9c}
+td.val .tg{color:var(--gold-hi)}
+td.val .flat{color:rgba(255,255,255,.18)}
+td.rm{font-size:12.5px;color:#a99f8e;width:26%}
+tbody tr.hot{background:rgba(226,167,81,.055)}
+tbody tr.hot td.src{color:var(--gold-hi)}
+tbody tr.sum td{border-top:1px solid rgba(226,167,81,.35);background:rgba(226,167,81,.06);font-weight:600}
+tbody tr.sum td.src{color:var(--gold-hi)}
+.badge{display:inline-block;font-size:11px;letter-spacing:.08em;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.badge.main{background:rgba(226,167,81,.16);color:var(--gold-hi);border:1px solid rgba(226,167,81,.4)}
+.badge.up{background:rgba(89,165,140,.14);color:#8fd3ba;border:1px solid rgba(89,165,140,.38)}
+.badge.buy{background:rgba(200,69,46,.14);color:#ff9d86;border:1px solid rgba(200,69,46,.4)}
+.badge.free{background:rgba(138,148,156,.14);color:#b6c0c8;border:1px solid rgba(138,148,156,.38)}
+
+/* rhythm */
+.rhythm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rh{padding:22px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);transition:.3s}
+.rh:hover{border-color:rgba(226,167,81,.4);background:rgba(226,167,81,.05)}
+.rh h4{margin:0 0 12px;font-size:16px;letter-spacing:.16em;color:var(--gold-hi);display:flex;align-items:center;gap:8px}
+.rh h4 .ico{font-size:18px;color:var(--gold)}
+.rh h4 span{margin-left:auto;font-family:"Bebas Neue",sans-serif;font-size:13px;letter-spacing:.14em;color:var(--dim)}
+.rh ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.rh li{font-size:13px;color:#cfc5b4;padding-left:13px;position:relative;line-height:1.55}
+.rh li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.75}
+.rh li b{color:var(--gold-hi);font-weight:600}
+.rh li em{font-style:normal;color:#8fd3ba}
+
+/* checklist */
+.check-head{display:flex;align-items:baseline;gap:14px;margin:0 0 16px;flex-wrap:wrap}
+.check-head h3{margin:0;font-size:20px;letter-spacing:.12em;color:var(--gold-hi)}
+.check-head span{font-size:12px;letter-spacing:.1em;color:var(--dim)}
+.check-head .mini{margin-left:auto;display:flex;gap:8px}
+.check-head .mini button{font-family:"Noto Serif SC",serif;font-size:11.5px;letter-spacing:.1em;color:var(--dim);cursor:pointer;
+  padding:5px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.12);background:transparent;transition:.25s}
+.check-head .mini button:hover{color:var(--gold-hi);border-color:rgba(226,167,81,.5)}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border-radius:10px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.065);background:rgba(255,255,255,.02);transition:.25s}
+.check:hover{border-color:rgba(226,167,81,.4);background:rgba(226,167,81,.045)}
+.check input{appearance:none;-webkit-appearance:none;width:18px;height:18px;flex:none;margin:4px 0 0;border:1px solid var(--gold);border-radius:4px;position:relative;cursor:pointer;transition:.2s;background:transparent}
+.check input:checked{background:var(--gold);box-shadow:0 0 12px rgba(226,167,81,.5)}
+.check input:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-size:12px;line-height:1;color:#1a1208;font-family:Arial,sans-serif;font-weight:700}
+.check .ct{font-size:14px;line-height:1.6;color:#d8cebd;transition:.2s}
+.check .ct b{color:var(--gold-hi);font-weight:600}
+.check:has(input:checked){opacity:.42;border-color:rgba(255,255,255,.05)}
+.check:has(input:checked) .ct{text-decoration:line-through;text-decoration-color:rgba(226,167,81,.6)}
+
+/* long term */
+.long{display:grid;gap:0}
+.lg{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;padding:20px 4px;border-bottom:1px solid rgba(255,255,255,.07);transition:.3s;cursor:pointer}
+.lg:hover{background:linear-gradient(90deg,rgba(226,167,81,.07),transparent);padding-left:12px}
+.lg .no{font-family:"Bebas Neue",sans-serif;font-size:34px;color:transparent;-webkit-text-stroke:1px rgba(226,167,81,.75);line-height:1;transition:.3s}
+.lg h4{margin:0;font-size:18px;letter-spacing:.1em;color:#efe4d0}
+.lg p{margin:3px 0 0;font-size:13px;color:var(--dim);line-height:1.55}
+.lg .goal{font-size:26px;color:var(--gold-hi);white-space:nowrap}
+.lg .goal em{font-style:normal;font-size:12px;letter-spacing:.1em;color:var(--dim);margin-left:4px;font-family:"Noto Serif SC",serif}
+.lg.done{opacity:.45}
+.lg.done .no{color:var(--gold);-webkit-text-stroke:0}
+.lg.done h4{text-decoration:line-through;text-decoration-color:rgba(226,167,81,.7)}
+
+/* money */
+.money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.money-box{padding:26px 24px;border-radius:14px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);position:relative;overflow:hidden}
+.money-box.good{border-color:rgba(89,165,140,.28);background:linear-gradient(165deg,rgba(89,165,140,.09),rgba(255,255,255,.015))}
+.money-box.bad{border-color:rgba(200,69,46,.3);background:linear-gradient(165deg,rgba(200,69,46,.1),rgba(255,255,255,.015))}
+.money-box h3{margin:0 0 14px;font-size:20px;letter-spacing:.14em;display:flex;align-items:center;gap:10px}
+.money-box.good h3{color:#8fd3ba}
+.money-box.bad h3{color:#ff9d86}
+.money-box ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;position:relative;z-index:1}
+.money-box li{position:relative;padding-left:22px;font-size:13.5px;line-height:1.6;color:#d0c6b5}
+.money-box li::before{position:absolute;left:0;top:0;font-family:"Bebas Neue",sans-serif;font-size:16px;line-height:1.5}
+.money-box.good li::before{content:"✓";color:var(--jade)}
+.money-box.bad li::before{content:"✕";color:var(--ember)}
+.money-box li b{color:var(--gold-hi);font-weight:600}
+.money-art{position:absolute;right:-20px;bottom:-24px;width:150px;height:150px;color:#f6d79a;opacity:.14;pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* mount callout */
+.callout{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:18px;padding:20px 24px;border-radius:14px;
+  border:1px dashed rgba(226,167,81,.35);background:rgba(226,167,81,.045)}
+.callout .cart{display:flex;gap:10px;color:var(--gold)}
+.callout .cart .ico{font-size:40px}
+.callout h4{margin:0 0 4px;font-size:17px;letter-spacing:.1em;color:var(--gold-hi)}
+.callout p{margin:0;font-size:13px;color:#cfc5b4;line-height:1.6}
+.callout p b{color:var(--gold-hi)}
+
+/* footer */
+.foot{margin-top:80px;padding:34px 0 46px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:.14em;color:var(--dim)}
+.foot b{color:var(--gold);font-weight:400}
+.top-btn{position:fixed;right:22px;bottom:22px;z-index:80;width:46px;height:46px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(226,167,81,.45);background:rgba(20,17,14,.9);color:var(--gold-hi);display:grid;place-items:center;
+  opacity:0;transform:translateY(12px);pointer-events:none;transition:.35s;backdrop-filter:blur(8px)}
+.top-btn.show{opacity:1;transform:none;pointer-events:auto}
+.top-btn:hover{background:var(--gold);color:#1a1208}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{order:-1;margin-bottom:6px}
+  .hero-art svg{width:min(280px,72vw)}
+  .stats,.rhythm,.money{grid-template-columns:1fr}
+  .core-grid,.checks{grid-template-columns:1fr}
+  .hero{padding:70px 0 50px;min-height:auto}
+  .hero-ghost{display:none}
+  .tier{grid-template-columns:58px 1fr;gap:14px}
+  .tier-letter{font-size:42px}
+  .sec{padding:58px 0 0}
+  .lg{grid-template-columns:44px 1fr;gap:12px}
+  .lg .goal{grid-column:2;font-size:20px}
+  .core{padding:26px 20px 22px}
+  .lad-row{grid-template-columns:52px 1fr 96px}
+  .callout{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .tier-items{grid-template-columns:1fr}
+  .chip{flex:1 1 40%}
+  .check{padding:12px}
+  .tbl-head{flex-wrap:wrap}
+  .tbl-head .range{margin-left:0;width:100%;text-align:left}
+}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-banner" viewBox="0 0 24 24"><path d="M6 3h12v15l-6 4-6-4z"/><path d="M9.5 8h5M9.5 12h5"/></symbol>
+  <symbol id="i-temple" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9.5L12 4l7 5.5V21"/><path d="M9.5 21v-6.5h5V21M4.5 9.5h15"/></symbol>
+  <symbol id="i-relic" viewBox="0 0 24 24"><path d="M12 3l6.5 6L12 21 5.5 9z"/><path d="M5.5 9h13M9.5 9L12 3l2.5 6M12 9v12"/></symbol>
+  <symbol id="i-array" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3l7.8 13.5H4.2zM12 21L4.2 7.5h15.6z"/></symbol>
+  <symbol id="i-armor" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0116 0v2H4z"/><path d="M8.5 19v-1.5a3.5 3.5 0 017 0V19M12 9.5V12M6.6 7.2L5.2 3.8M17.4 7.2l1.4-3.4"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M12 3l7.5 5.5L12 21 4.5 8.5z"/><path d="M4.5 8.5h15M9 8.5L12 21M15 8.5L12 21"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.8 6.4.6-4.8 4.2 1.4 6.2L12 16.6 6.4 19.8 7.8 13.6 3 9.4l6.4-.6z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><path d="M7 4h9l3 3v13H7z"/><path d="M16 4v3h3M10 11.5h6M10 15.5h4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4h11l-2 4 2 4H6"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.4 5.6L7.5 16.5l2.4-5.6z"/></symbol>
+  <symbol id="i-gate" viewBox="0 0 24 24"><path d="M4 21V9.5L12 4l8 5.5V21M8.5 21v-8h7v8M3 21h18"/></symbol>
+  <symbol id="i-orb" viewBox="0 0 24 24"><circle cx="12" cy="11" r="6.5"/><path d="M6 20h12M9.5 7.5a4 4 0 013.5-1"/></symbol>
+  <symbol id="i-wing" viewBox="0 0 24 24"><path d="M3 16c4.5-.8 7.7-3 9-7 1.3 4 4.5 6.2 9 7-3 3.2-6 4.5-9 4.5S6 19.2 3 16z"/><path d="M12 9c0-3 1-5 3-7"/></symbol>
+  <symbol id="i-mount" viewBox="0 0 24 24"><path d="M6.5 20c0-6 2.2-9.5 5.5-9.5s5.5 3.5 5.5 9.5"/><path d="M4 20h3M17 20h3"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10 9h4M10 9v6M9.5 15h5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-seal" viewBox="0 0 24 24"><path d="M12 3l7.5 4.3v9.4L12 21l-7.5-4.3V7.3z"/><path d="M9 12h6M12 9v6"/></symbol>
+  <symbol id="i-horse" viewBox="0 0 24 24"><path d="M5 19h4l.8-3.2 3.7-3 3 1.6 2-1.6-1-4-3-2.4-1.6 2.2-4.6 1.4L6.6 12 5 15z"/><path d="M13 14.5l.6 4.5"/></symbol>
+  <symbol id="i-elephant" viewBox="0 0 24 24"><path d="M4 16c0-4 3-7 7-7h3c2.5 0 4 1.6 4 4v2c0 1 1 1.5 2 1.5-1 1-3 1-3.6-.2"/><path d="M8 16v3M15 16v3M9 11c-1.5-.2-2.4.8-2.6 2"/></symbol>
+</svg>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <span class="brand">GROWTH PLAN</span>
+    <a href="#rank">系统重要性</a>
+    <a href="#core">四大核心</a>
+    <a href="#stats">数值与明细</a>
+    <a href="#short">短期 / 长期目标</a>
+    <a href="#money">节奏与花钱</a>
+    <div class="nav-prog">
+      <svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" id="ring" cx="18" cy="18" r="15"/></svg>
+      <span id="progNav">0%</span>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-ghost">补强</div>
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">ACCOUNT GROWTH PLAN · 2026</p>
+        <h1>补强手册</h1>
+        <div class="sub">神庙 <i></i> 圣物 <i></i> 阵法 <i></i> 装备</div>
+        <p class="lead">先把<b>坦度</b>提起来，再补<b>穿透</b>。钻石能换的全换，金币该买就买，钱只花在刀刃上。</p>
+        <div class="chips">
+          <div class="chip"><small>元抗 现→短期</small><b class="numb">7,546<em>→</em>9,592</b></div>
+          <div class="chip"><small>护甲 现→短期</small><b class="numb">11,629<em>→</em>13,625</b></div>
+          <div class="chip"><small>元穿 现→短期</small><b class="numb">5,209<em>→</em>7,614</b></div>
+          <div class="chip"><small>阵法 元穿</small><b class="numb">200<em>→</em>496</b></div>
+          <div class="chip"><small>神庙</small><b class="numb">5<em>孔</em></b></div>
+          <div class="chip"><small>圣物</small><b class="numb">+3<em>→</em>+5</b></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 320">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f6d79a"/><stop offset="1" stop-color="#a86c22"/>
+            </linearGradient>
+            <radialGradient id="rg"><stop offset="0" stop-color="rgba(226,167,81,.28)"/><stop offset="1" stop-color="rgba(226,167,81,0)"/></radialGradient>
+          </defs>
+          <circle cx="160" cy="160" r="150" fill="url(#rg)"/>
+          <circle cx="160" cy="160" r="146" fill="none" stroke="rgba(226,167,81,.22)"/>
+          <g class="ring-spin">
+            <circle cx="160" cy="160" r="128" fill="none" stroke="url(#lg)" stroke-opacity=".5" stroke-width="1" stroke-dasharray="3 11"/>
+            <path d="M160 32 L170 52 L150 52 Z" fill="rgba(226,167,81,.5)"/>
+            <path d="M160 288 L170 268 L150 268 Z" fill="rgba(226,167,81,.5)"/>
+          </g>
+          <g class="ring-spin rev">
+            <circle cx="160" cy="160" r="106" fill="none" stroke="rgba(246,215,154,.35)" stroke-width="1" stroke-dasharray="26 14"/>
+            <circle cx="160" cy="160" r="96" fill="none" stroke="rgba(226,167,81,.18)"/>
+          </g>
+          <path d="M160 68l82 48v88l-82 48-82-48v-88z" fill="none" stroke="rgba(226,167,81,.35)" stroke-width="1"/>
+          <use href="#i-banner" x="104" y="104" width="112" height="112" class="crest-core" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 01 -->
+<section class="sec wrap" id="rank">
+  <div class="sec-head reveal">
+    <span class="sec-num">01</span>
+    <h2>系统重要性</h2>
+    <p>资源永远不够，先搞清楚往哪儿砸</p>
+  </div>
+  <p class="sec-note reveal"><b>优先级低 ≠ 不重要。</b>排在后面的都是「顺手清、不花钱」的东西，长期一样在涨；真正要抢的是上面几档。</p>
+
+  <div class="filters reveal">
+    <button class="on" data-f="all">全部</button>
+    <button data-f="key">只看四大重点</button>
+    <button data-f="free">白嫖 / 清票类</button>
+  </div>
+
+  <div class="tier reveal" style="--c:#f0c274">
+    <div class="tier-l"><span class="tier-letter">S</span><small>最高优先</small></div>
+    <div class="tier-items">
+      <div class="sys" data-p="key">
+        <h3><svg class="ico"><use href="#i-banner"/></svg>战徽 <span class="tag gold">新系统</span></h3>
+        <p>刚出的系统，加属性最多，资源优先往这里倒。</p>
+        <div class="xnote">新系统，属性给得多。先摸清它的产出节奏，再把资源比例定下来 —— 这是当前第一顺位。</div>
+        <span class="more">点击看细节</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tier reveal" style="--c:#e2a751">
+    <div class="tier-l"><span class="tier-letter">A</span><small>第一梯队</small></div>
+    <div class="tier-items">
+      <div class="sys" data-p="free">
+        <h3><svg class="ico"><use href="#i-gem"/></svg>幻晶</h3>
+        <p><b>炼狱门</b>走幻晶票，每周清掉；代练带门很便宜。</p>
+        <div class="xnote">商店 10/1.2 ≈ 8.3 → 40 票 / 门，和代练比个价，选便宜的那边。有票就清，别攒。</div>
+        <span class="more">点击看细节</span>
+      </div>
+      <div class="sys" data-p="other">
+        <h3><svg class="ico"><use href="#i-star"/></svg>命座</h3>
+        <p>先把元穿点完，后面是元强；再往后要得太多，和战术一桌慢慢嫖。</p>
+        <div class="xnote">元穿 → 元强 → 后面不强求。属于「有余力就点」的线。</div>
+        <span class="more">点击看细节</span>
+      </div>
+      <div class="sys" data-p="key">
+        <h3><svg class="ico"><use href="#i-temple"/></svg>神庙 <span class="tag gold">重点</span></h3>
+        <p>钻石能换的材料全换，短期目标就是开 5 孔。</p>
+        <div class="xnote">短期 5 孔、长期 7 孔。每月契约也换神庙材料；只花钻石，不花现金。</div>
+        <span class="more">点击看细节</span>
+      </div>
+      <div class="sys" data-p="key">
+        <h3><svg class="ico"><use href="#i-relic"/></svg>圣物 <span class="tag gold">重点</span></h3>
+        <p>+3 和洗副属性同步进行，不是先后。</p>
+        <div class="xnote">一边把圣物推到 +3，一边每周换洗练石洗副属性；长期推到 +5。</div>
+        <span class="more">点击看细节</span>
+      </div>
+      <div class="sys" data-p="key">
+        <h3><svg class="ico"><use href="#i-armor"/></svg>装备 <span class="tag gold">重点</span></h3>
+        <p>一次洗到位，之后很久不用再动。</p>
+        <div class="xnote">除最下 2 件洗元抗，最下 2 件洗护甲；进阶顺序 元抗 ＞ 攻击 ＞ 护甲。</div>
+        <span class="more">点击看细节</span>
+      </div>
+      <div class="sys" data-p="other">
+        <h3><svg class="ico"><use href="#i-card"/></svg>卡牌</h3>
+        <p>只是侧重点不同：元穿 / 护甲 / 攻击，挑一条拉满。</p>
+        <div class="xnote">我这边是先拉满元穿；玩物理可以先拉满攻击，缺坦度就先拉满护甲。</div>
+        <span class="more">点击看细节</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tier reveal" style="--c:#59a58c">
+    <div class="tier-l"><span class="tier-letter">B</span><small>次优先</small></div>
+    <div class="tier-items">
+      <div class="sys" data-p="other">
+        <h3><svg class="ico"><use href="#i-flag"/></svg>战术</h3>
+        <p>前期适当投入，周期性钻石买 1000 经验；后期升 1 次要 4 点，放缓。</p>
+        <div class="xnote">钻石买的 1000 战术经验我一般会买；等到一次要 4 点的时候就别硬砸了。</div>
+        <span class="more">点击看细节</span>
+      </div>
+      <div class="sys" data-p="other">
+        <h3><svg class="ico"><use href="#i-compass"/></svg>冒险能力</h3>
+        <p>元穿、元抗优先，点满再点护甲；先把元抗点满。</p>
+        <div class="xnote">顺序：元抗 → 元穿 → 护甲。这是白嫖属性里最稳的一块。</div>
+        <span class="more">点击看细节</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tier reveal" style="--c:#8a949c">
+    <div class="tier-l"><span class="tier-letter">C</span><small>按票清</small></div>
+    <div class="tier-items">
+      <div class="sys" data-p="free">
+        <h3><svg class="ico"><use href="#i-gate"/></svg>神殿</h3>
+        <p><b>神殿龙</b>走神殿票，有票就清，适当换点扫荡券。</p>
+        <div class="xnote">神殿龙和炼狱门在同一个副本下面，但分属两个系统：神殿龙吃神殿票、炼狱门吃幻晶票，各清各的，别混在一起记。</div>
+        <span class="more">点击看细节</span>
+      </div>
+      <div class="sys" data-p="key">
+        <h3><svg class="ico"><use href="#i-array"/></svg>阵法 <span class="tag">当前短板</span></h3>
+        <p>排位不高，但现在只有 200 太低，要当重点专项补。</p>
+        <div class="xnote">左上、右下各 1 件橙装就能到 496，保底 422；496 只是起步，最高远不止 496。</div>
+        <span class="more">点击看细节</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tier reveal" style="--c:#7a6f62">
+    <div class="tier-l"><span class="tier-letter">D</span><small>白嫖</small></div>
+    <div class="tier-items">
+      <div class="sys" data-p="free">
+        <h3><svg class="ico"><use href="#i-orb"/></svg>宝珠</h3>
+        <p>每天家园超市换材料，慢慢弄；急就买点小材料包，很便宜。</p>
+        <div class="xnote">材料便宜，缺就小买一点，属于「花钱最少、见效直接」的补丁。</div>
+        <span class="more">点击看细节</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tier reveal" style="--c:#5e564b;border-bottom:none">
+    <div class="tier-l"><span class="tier-letter">E</span><small>长线</small></div>
+    <div class="tier-items">
+      <div class="sys" data-p="free">
+        <h3><svg class="ico"><use href="#i-wing"/></svg>翅膀</h3>
+        <p>每天齐射买 4 个绿水滴，加基础属性，200 满级。</p>
+        <div class="xnote">纯时间活：绿水滴攒满就 200 级，加的是基础属性，影响所有对局。</div>
+        <span class="more">点击看细节</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="sec wrap" id="core">
+  <div class="sec-head reveal">
+    <span class="sec-num">02</span>
+    <h2>四大核心战场</h2>
+    <p>神庙 · 圣物 · 阵法 · 装备</p>
+  </div>
+
+  <div class="core-grid">
+    <article class="core reveal" data-idx="01">
+      <svg class="core-art" aria-hidden="true"><use href="#i-temple" x="20" y="20" width="150" height="150"/></svg>
+      <h3><svg class="ico"><use href="#i-temple"/></svg>神庙</h3>
+      <div class="verdict">短期目标：开 5 孔（长期 7 孔）</div>
+      <ul>
+        <li>只要有钻石能换的<em>神庙材料，全换</em>，目标尽快开 <em>5 孔</em></li>
+        <li>每个月的<em>契约</em>也能换神庙材料，别忘了</li>
+        <li>喀秋莎、黑魔法、老虎、茶杯：有富余钻石 / 点券就弄，而且要<em>高突破</em></li>
+        <li>只花钻石；每日礼包（90）、圣诞 130 铃铛换 5 个突破材料都不划算</li>
+      </ul>
+      <div class="pips" data-pips>
+        <span class="plab">孔位</span>
+        <button class="pip on" aria-label="孔位1"></button>
+        <button class="pip on" aria-label="孔位2"></button>
+        <button class="pip on" aria-label="孔位3"></button>
+        <button class="pip on" aria-label="孔位4"></button>
+        <button class="pip on" aria-label="孔位5"></button>
+        <button class="pip" aria-label="孔位6"></button>
+        <button class="pip" aria-label="孔位7"></button>
+        <span class="plab" style="margin-left:6px">前 5 个是短期 · 7 个是上限</span>
+      </div>
+    </article>
+
+    <article class="core reveal" data-idx="02">
+      <svg class="core-art" aria-hidden="true"><use href="#i-relic" x="20" y="20" width="150" height="150"/></svg>
+      <h3><svg class="ico"><use href="#i-relic"/></svg>圣物</h3>
+      <div class="verdict">+3 与洗副属性并行推进</div>
+      <ul>
+        <li>兑换优先级：<em>神恩</em> → 上下的石头 → 攻击石头 / 元攻石头</li>
+        <li><em>先全 +3</em>和<em>洗副属性同步进行</em>，不是先做完一样再做另一样</li>
+        <li>每周圣物商店换<em>洗练石</em>；缺材料买 <em>6 元 3 次</em>，不贵提升高</li>
+        <li>目标副属性：<em>元穿、元抗、护甲、元攻 / 攻击 / 元强 / 元韧</em>，数值要洗高</li>
+        <li>资源有限时，副属性先洗<em>神恩</em></li>
+        <li>长期推到 <em>+5</em></li>
+      </ul>
+      <div class="pips" data-pips>
+        <span class="plab">强化</span>
+        <button class="pip on"></button>
+        <button class="pip on"></button>
+        <button class="pip on"></button>
+        <button class="pip"></button>
+        <button class="pip"></button>
+        <span class="plab" style="margin-left:6px">+3 是短期 · +5 是长期</span>
+      </div>
+    </article>
+
+    <article class="core reveal" data-idx="03">
+      <svg class="core-art" aria-hidden="true"><use href="#i-array" x="20" y="20" width="150" height="150"/></svg>
+      <h3><svg class="ico"><use href="#i-array"/></svg>阵法</h3>
+      <div class="verdict">200 → 496，先把两条线拉起来</div>
+      <ul>
+        <li>左上、右下的<em>元抗 / 元穿</em>要尽可能弄</li>
+        <li>左上、右下各有 <em>1 件橙装</em> 就能拉到 <em>496</em>，保底 <em>422</em>；现在 200 太低</li>
+        <li>496 只是起步，<em>最高远不止 496</em></li>
+        <li>氪金主流宠物是龙人 → <em>水宠</em>尽量洗；圣诞之星水抗高，洗满</li>
+        <li>怕猫咪的话，<em>风抗</em>也可以洗洗</li>
+        <li>土阵用<em>鸡仔</em>洗宠物，洗<em>护甲</em></li>
+      </ul>
+    </article>
+
+    <article class="core reveal" data-idx="04">
+      <svg class="core-art" aria-hidden="true"><use href="#i-armor" x="20" y="20" width="150" height="150"/></svg>
+      <h3><svg class="ico"><use href="#i-armor"/></svg>装备</h3>
+      <div class="verdict">先抗性，后穿透</div>
+      <ul>
+        <li>元攻之类的<em>全洗掉</em>，元穿短期提不上来，先提抗性</li>
+        <li>除最下面 2 件，其他全洗<em>元抗</em>；最下面 2 件洗<em>护甲</em></li>
+        <li>进阶顺序：<em>元抗 ＞ 攻击 ＞ 护甲</em>；雷系那套的<em>护甲是橙</em>，比较难进阶</li>
+        <li>圣诞活动：第一天拉满，之后每天铃铛换材料 → 拿下 <em>7 个最划算打折自选箱</em></li>
+        <li>7 个箱子选<em>最下面 2 件</em>，每件 <em>+80 元抗</em>，共 <em>+560</em></li>
+        <li>洗完基本很久不用再动它</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="sec wrap" id="stats">
+  <div class="sec-head reveal">
+    <span class="sec-num">03</span>
+    <h2>三条数值线 · 明细</h2>
+    <p>元抗 · 护甲 · 元穿</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat reveal">
+      <span class="s-name"><svg class="ico"><use href="#i-seal"/></svg>元 抗</span>
+      <div class="s-now">现在 <b class="numb">7,546</b></div>
+      <div class="s-target numb">9,592<em>短期</em></div>
+      <p class="s-note">长期 19,000 —— 短期要补 +2,046</p>
+      <ul>
+        <li>阵法 290 → <b>1,000</b>（496 + 洗抗性）</li>
+        <li>冒险能力 160 → <b>500</b></li>
+        <li>圣物 54 → <b>400</b>（需要重点弄）</li>
+        <li>防具 506 → <b>800</b>（洗 + 突破）</li>
+        <li>宝珠 374 → <b>450</b>（随时间的部分）</li>
+        <li>精灵图鉴 120 → <b>240</b>（光之羽 + 大光之羽）</li>
+      </ul>
+    </div>
+
+    <div class="stat reveal">
+      <span class="s-name"><svg class="ico"><use href="#i-armor"/></svg>护 甲</span>
+      <div class="s-now">现在 <b class="numb">11,629</b></div>
+      <div class="s-target numb">13,625<em>短期</em></div>
+      <p class="s-note warn">长期 30,000 —— 短期要补 +1,996</p>
+      <ul>
+        <li>家园图鉴 66 → <b>666</b>（三个 200 护甲先做，+600）</li>
+        <li>阵法 562 → <b>900</b>（拿鸡仔洗一下）</li>
+        <li>武器 712 → <b>1,000</b>（武器强化）</li>
+        <li>神庙 773 → <b>1,000</b></li>
+        <li>冒险能力 348 → <b>500</b></li>
+        <li>幻晶 1,458 → <b>1,600</b> / 命座 288 → <b>400</b></li>
+      </ul>
+    </div>
+
+    <div class="stat reveal">
+      <span class="s-name"><svg class="ico"><use href="#i-gem"/></svg>元 穿</span>
+      <div class="s-now">现在 <b class="numb">5,209</b></div>
+      <div class="s-target numb">7,614<em>短期</em></div>
+      <p class="s-note">1w2 是更远的远期，我自己也没拉到，<b>别当硬指标</b></p>
+      <ul>
+        <li>圣物 419 → <b>1,200</b>（神恩）</li>
+        <li>战术 480 → <b>960</b></li>
+        <li>命座 0 → <b>300</b></li>
+        <li>阵法 200 → <b>496</b></li>
+        <li>宝珠 615 → <b>700</b> / 卡牌 410 → <b>500</b></li>
+        <li>神庙 0 → <b>150</b> / 坐骑 20 → <b>100</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ladder reveal">
+    <div class="lad-tabs">
+      <span class="ttl">目标阶梯</span>
+      <button class="on" data-k="res">元抗</button>
+      <button data-k="arm">护甲</button>
+      <button data-k="pen">元穿</button>
+    </div>
+    <div class="lad-row">
+      <span class="lab">现在</span>
+      <div class="lad-track"><i id="bar0" style="width:0%"></i></div>
+      <span class="val numb" id="val0">7,546</span>
+    </div>
+    <div class="lad-row short">
+      <span class="lab">短期</span>
+      <div class="lad-track"><i id="barS" style="width:0%"></i></div>
+      <span class="val numb" id="valS">9,592</span>
+    </div>
+    <div class="lad-row long">
+      <span class="lab">长期</span>
+      <div class="lad-track"><i id="barL" style="width:0%"></i></div>
+      <span class="val numb" id="valL">19,000</span>
+    </div>
+    <p class="lad-foot" id="ladNote">元抗：现在 7,546 → 短期 9,592（+2,046）→ 长期 19,000。</p>
+  </div>
+
+  <div class="tables">
+    <div class="tabbar reveal">
+      <span class="ttl">明细表 · 现在 → 短期目标</span>
+      <button class="on" data-t="all">全部</button>
+      <button data-t="res">元抗</button>
+      <button data-t="arm">护甲</button>
+      <button data-t="pen">元穿</button>
+    </div>
+
+    <div class="tbl" data-t="res">
+      <div class="tbl-head">
+        <svg class="ico"><use href="#i-seal"/></svg>
+        <h3>元抗</h3>
+        <span class="range">现在 <b>7,546</b> → 短期 <b>9,592</b> · 长期 <b>19,000</b></span>
+      </div>
+      <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>来源</th><th>现在</th><th>短期目标</th><th>提升</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td class="src">宠物加成</td><td class="val"><span class="nw">1,575</span></td><td class="val"><span class="tg">1,575</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr class="hot"><td class="src">阵法</td><td class="val"><span class="nw">290</span></td><td class="val"><span class="tg">1,000</span></td><td class="val"><b class="gain">+710</b></td><td class="rm">496 + 洗抗性</td></tr>
+          <tr><td class="src">宝珠</td><td class="val"><span class="nw">374</span></td><td class="val"><span class="tg">450</span></td><td class="val"><b class="gain">+76</b></td><td class="rm">时间</td></tr>
+          <tr><td class="src">元素</td><td class="val"><span class="nw">200</span></td><td class="val"><span class="tg">200</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">精灵</td><td class="val"><span class="nw">1,000</span></td><td class="val"><span class="tg">1,000</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">精灵图鉴</td><td class="val"><span class="nw">120</span></td><td class="val"><span class="tg">240</span></td><td class="val"><b class="gain">+120</b></td><td class="rm">光之羽 + 大光之羽</td></tr>
+          <tr class="hot"><td class="src">防具</td><td class="val"><span class="nw">506</span></td><td class="val"><span class="tg">800</span></td><td class="val"><b class="gain">+294</b></td><td class="rm">洗 + 突破</td></tr>
+          <tr><td class="src">战术</td><td class="val"><span class="nw">1,440</span></td><td class="val"><span class="tg">1,440</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr class="hot"><td class="src">冒险能力</td><td class="val"><span class="nw">160</span></td><td class="val"><span class="tg">500</span></td><td class="val"><b class="gain">+340</b></td><td class="rm"></td></tr>
+          <tr><td class="src">坐骑阵列</td><td class="val"><span class="nw">120</span></td><td class="val"><span class="tg">120</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr class="hot"><td class="src">圣物</td><td class="val"><span class="nw">54</span></td><td class="val"><span class="tg">400</span></td><td class="val"><b class="gain">+346</b></td><td class="rm">需要重点弄</td></tr>
+          <tr><td class="src">超能</td><td class="val"><span class="nw">257</span></td><td class="val"><span class="tg">257</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">装备图鉴</td><td class="val"><span class="nw">184</span></td><td class="val"><span class="tg">200</span></td><td class="val"><b class="gain">+16</b></td><td class="rm">时间</td></tr>
+          <tr><td class="src">称号</td><td class="val"><span class="nw">100</span></td><td class="val"><span class="tg">100</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">幻晶</td><td class="val"><span class="nw">856</span></td><td class="val"><span class="tg">1,000</span></td><td class="val"><b class="gain">+144</b></td><td class="rm"></td></tr>
+          <tr><td class="src">家园图鉴</td><td class="val"><span class="nw">23</span></td><td class="val"><span class="tg">23</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">秘宝</td><td class="val"><span class="nw">79</span></td><td class="val"><span class="tg">79</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">卡牌</td><td class="val"><span class="nw">10</span></td><td class="val"><span class="tg">10</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">小窝</td><td class="val"><span class="nw">18</span></td><td class="val"><span class="tg">18</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">战辉</td><td class="val"><span class="nw">180</span></td><td class="val"><span class="tg">180</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">命座</td><td class="val"><span class="nw">0</span></td><td class="val"><span class="tg">0</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr class="sum"><td class="src">总计</td><td class="val"><span class="nw">7,546</span></td><td class="val"><span class="tg">9,592</span></td><td class="val"><b class="gain">+2,046</b></td><td class="rm"></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="tbl" data-t="pen">
+      <div class="tbl-head">
+        <svg class="ico"><use href="#i-gem"/></svg>
+        <h3>元穿</h3>
+        <span class="range">现在 <b>5,209</b> → 短期 <b>7,614</b> · 长期 <b>不设硬指标</b></span>
+      </div>
+      <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>来源</th><th>现在</th><th>短期目标</th><th>提升</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td class="src">宠物加成</td><td class="val"><span class="nw">436</span></td><td class="val"><span class="tg">436</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr class="hot"><td class="src">阵法</td><td class="val"><span class="nw">200</span></td><td class="val"><span class="tg">496</span></td><td class="val"><b class="gain">+296</b></td><td class="rm">496</td></tr>
+          <tr><td class="src">宝珠</td><td class="val"><span class="nw">615</span></td><td class="val"><span class="tg">700</span></td><td class="val"><b class="gain">+85</b></td><td class="rm"></td></tr>
+          <tr><td class="src">坐骑</td><td class="val"><span class="nw">20</span></td><td class="val"><span class="tg">100</span></td><td class="val"><b class="gain">+80</b></td><td class="rm">100</td></tr>
+          <tr><td class="src">精灵图鉴</td><td class="val"><span class="nw">180</span></td><td class="val"><span class="tg">180</span></td><td class="val"><span class="flat">—</span></td><td class="rm">冰魄 + 九幽</td></tr>
+          <tr><td class="src">超武</td><td class="val"><span class="nw">450</span></td><td class="val"><span class="tg">450</span></td><td class="val"><span class="flat">—</span></td><td class="rm">宙斯 + 凤凰枪</td></tr>
+          <tr><td class="src">防具</td><td class="val"><span class="nw">800</span></td><td class="val"><span class="tg">800</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr class="hot"><td class="src">战术</td><td class="val"><span class="nw">480</span></td><td class="val"><span class="tg">960</span></td><td class="val"><b class="gain">+480</b></td><td class="rm">960</td></tr>
+          <tr><td class="src">冒险能力</td><td class="val"><span class="nw">215</span></td><td class="val"><span class="tg">250</span></td><td class="val"><b class="gain">+35</b></td><td class="rm"></td></tr>
+          <tr class="hot"><td class="src">圣物</td><td class="val"><span class="nw">419</span></td><td class="val"><span class="tg">1,200</span></td><td class="val"><b class="gain">+781</b></td><td class="rm">神恩</td></tr>
+          <tr><td class="src">装备图鉴</td><td class="val"><span class="nw">251</span></td><td class="val"><span class="tg">280</span></td><td class="val"><b class="gain">+29</b></td><td class="rm">280</td></tr>
+          <tr><td class="src">皮肤</td><td class="val"><span class="nw">80</span></td><td class="val"><span class="tg">80</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">神殿</td><td class="val"><span class="nw">210</span></td><td class="val"><span class="tg">210</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">幻晶</td><td class="val"><span class="nw">321</span></td><td class="val"><span class="tg">400</span></td><td class="val"><b class="gain">+79</b></td><td class="rm"></td></tr>
+          <tr><td class="src">家园图鉴</td><td class="val"><span class="nw">20</span></td><td class="val"><span class="tg">20</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">秘宝</td><td class="val"><span class="nw">75</span></td><td class="val"><span class="tg">75</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">卡牌</td><td class="val"><span class="nw">410</span></td><td class="val"><span class="tg">500</span></td><td class="val"><b class="gain">+90</b></td><td class="rm"></td></tr>
+          <tr><td class="src">小窝</td><td class="val"><span class="nw">27</span></td><td class="val"><span class="tg">27</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">战辉</td><td class="val"><span class="nw">0</span></td><td class="val"><span class="tg">0</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr class="hot"><td class="src">命座</td><td class="val"><span class="nw">0</span></td><td class="val"><span class="tg">300</span></td><td class="val"><b class="gain">+300</b></td><td class="rm">300</td></tr>
+          <tr><td class="src">神庙</td><td class="val"><span class="nw">0</span></td><td class="val"><span class="tg">150</span></td><td class="val"><b class="gain">+150</b></td><td class="rm">150</td></tr>
+          <tr class="sum"><td class="src">总计</td><td class="val"><span class="nw">5,209</span></td><td class="val"><span class="tg">7,614</span></td><td class="val"><b class="gain">+2,405</b></td><td class="rm"></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="tbl" data-t="arm">
+      <div class="tbl-head">
+        <svg class="ico"><use href="#i-armor"/></svg>
+        <h3>护甲</h3>
+        <span class="range">现在 <b>11,629</b> → 短期 <b>13,625</b> · 长期 <b>30,000</b></span>
+      </div>
+      <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>来源</th><th>现在</th><th>短期目标</th><th>提升</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr class="hot"><td class="src">武器</td><td class="val"><span class="nw">712</span></td><td class="val"><span class="tg">1,000</span></td><td class="val"><b class="gain">+288</b></td><td class="rm">武器强化</td></tr>
+          <tr><td class="src">收集</td><td class="val"><span class="nw">24</span></td><td class="val"><span class="tg">24</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">宠物</td><td class="val"><span class="nw">758</span></td><td class="val"><span class="tg">758</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr class="hot"><td class="src">阵法</td><td class="val"><span class="nw">562</span></td><td class="val"><span class="tg">900</span></td><td class="val"><b class="gain">+338</b></td><td class="rm">拿鸡仔洗一下阵法</td></tr>
+          <tr><td class="src">宝珠</td><td class="val"><span class="nw">64</span></td><td class="val"><span class="tg">64</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">修炼</td><td class="val"><span class="nw">47</span></td><td class="val"><span class="tg">47</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">磨盘</td><td class="val"><span class="nw">13</span></td><td class="val"><span class="tg">13</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">其他</td><td class="val"><span class="nw">879</span></td><td class="val"><span class="tg">879</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">坐骑</td><td class="val"><span class="nw">1,435</span></td><td class="val"><span class="tg">1,435</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">原石</td><td class="val"><span class="nw">124</span></td><td class="val"><span class="tg">124</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">翅膀</td><td class="val"><span class="nw">474</span></td><td class="val"><span class="tg">474</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">超武</td><td class="val"><span class="nw">67</span></td><td class="val"><span class="tg">175</span></td><td class="val"><b class="gain">+108</b></td><td class="rm"></td></tr>
+          <tr><td class="src">防具</td><td class="val"><span class="nw">2,448</span></td><td class="val"><span class="tg">2,448</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr class="hot"><td class="src">神庙</td><td class="val"><span class="nw">773</span></td><td class="val"><span class="tg">1,000</span></td><td class="val"><b class="gain">+227</b></td><td class="rm"></td></tr>
+          <tr><td class="src">冒险能力</td><td class="val"><span class="nw">348</span></td><td class="val"><span class="tg">500</span></td><td class="val"><b class="gain">+152</b></td><td class="rm"></td></tr>
+          <tr><td class="src">圣物</td><td class="val"><span class="nw">140</span></td><td class="val"><span class="tg">140</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">超能</td><td class="val"><span class="nw">103</span></td><td class="val"><span class="tg">103</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">装备图鉴</td><td class="val"><span class="nw">251</span></td><td class="val"><span class="tg">280</span></td><td class="val"><b class="gain">+29</b></td><td class="rm"></td></tr>
+          <tr><td class="src">称号</td><td class="val"><span class="nw">200</span></td><td class="val"><span class="tg">200</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">命座</td><td class="val"><span class="nw">288</span></td><td class="val"><span class="tg">400</span></td><td class="val"><b class="gain">+112</b></td><td class="rm"></td></tr>
+          <tr><td class="src">神殿</td><td class="val"><span class="nw">42</span></td><td class="val"><span class="tg">42</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">幻晶</td><td class="val"><span class="nw">1,458</span></td><td class="val"><span class="tg">1,600</span></td><td class="val"><b class="gain">+142</b></td><td class="rm"></td></tr>
+          <tr class="hot"><td class="src">家园图鉴</td><td class="val"><span class="nw">66</span></td><td class="val"><span class="tg">666</span></td><td class="val"><b class="gain">+600</b></td><td class="rm"></td></tr>
+          <tr><td class="src">秘宝</td><td class="val"><span class="nw">280</span></td><td class="val"><span class="tg">280</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">卡牌</td><td class="val"><span class="nw">37</span></td><td class="val"><span class="tg">37</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr><td class="src">小窝</td><td class="val"><span class="nw">36</span></td><td class="val"><span class="tg">36</span></td><td class="val"><span class="flat">—</span></td><td class="rm"></td></tr>
+          <tr class="sum"><td class="src">总计</td><td class="val"><span class="nw">11,629</span></td><td class="val"><span class="tg">13,625</span></td><td class="val"><b class="gain">+1,996</b></td><td class="rm"></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout reveal">
+    <div class="cart">
+      <svg class="ico"><use href="#i-mount"/></svg>
+      <svg class="ico"><use href="#i-horse"/></svg>
+    </div>
+    <div>
+      <h4>坐骑线：坐减不到 40%</h4>
+      <p>「坐骑减伤不到 40%」是<b>坐骑培养</b>里的事。走地鸡、金闪闪拉满后，坐骑家园等级没满就补<b>葫芦</b>等（放坐骑阵列加元强元韧）；有钱再考虑<b>隐身马 +100 元穿</b> / <b>大象 +80 元穿</b>。竞技商店近期先买<b>胡萝卜</b>拉满坐骑，之后缺啥换啥。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="sec wrap" id="short">
+  <div class="sec-head reveal">
+    <span class="sec-num">04</span>
+    <h2>目标 · 短期 &amp; 长期</h2>
+    <p>本周能做完的 → 之后要走到哪儿</p>
+  </div>
+
+  <div class="check-head reveal">
+    <h3>本周清单</h3>
+    <span id="prog">已完成 0 / 0</span>
+    <div class="mini"><button id="resetBtn">重置</button></div>
+  </div>
+
+  <div class="checks">
+    <label class="check reveal"><input type="checkbox" data-id="s1"><span class="ct"><b>神庙</b>：钻石能换的材料全换，目标开 5 孔</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s2"><span class="ct"><b>神庙</b>：每月契约的材料换神庙</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s3"><span class="ct"><b>神庙</b>：喀秋莎 / 黑魔法 / 老虎 / 茶杯，有富余钻石点券就升，冲高突破</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s4"><span class="ct"><b>圣物</b>：全部 +3，<b>同时</b>每周换洗练石洗副属性（同步进行）</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s5"><span class="ct"><b>圣物</b>：副属性先洗神恩；缺材料买 6 元 3 次洗练</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s6"><span class="ct"><b>阵法</b>：左上、右下各 1 件橙装，拉到 496（保底 422）</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s7"><span class="ct"><b>阵法</b>：圣诞之星水抗洗满，水宠都洗；怕猫咪洗风抗</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s8"><span class="ct"><b>阵法</b>：土阵用鸡仔洗宠物 → 洗护甲</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s9"><span class="ct"><b>装备</b>：除最下 2 件全洗元抗，最下 2 件洗护甲</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s10"><span class="ct"><b>装备</b>：元攻之类的属性全洗掉</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s11"><span class="ct"><b>元素之魂</b>：至少点到 200（很吃金币，可买划算的金币）</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s12"><span class="ct"><b>冒险能力</b>：元抗先点满</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s13"><span class="ct"><b>翅膀</b>：每天齐射买 4 个绿水滴</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s14"><span class="ct"><b>宝珠</b>：每天家园超市换材料</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s15"><span class="ct"><b>神殿 · 神殿龙</b>：有票就清，适当换点扫荡券</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s16"><span class="ct"><b>竞技商店</b>：先买胡萝卜拉满坐骑，之后缺啥换啥（元素之魂 / 坐骑经验）</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s17"><span class="ct"><b>家园图鉴</b>：3 个 200 护甲先做（+600）</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s18"><span class="ct"><b>坐骑</b>：走地鸡 / 金闪闪拉满，坐骑家园等级补一下</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s19"><span class="ct"><b>各商店</b>：免费的金币尽量都换</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s20"><span class="ct"><b>排位商店</b>：这个月的元穿衣服换了（一月一套，+50）</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="s21"><span class="ct"><b>幻晶 · 炼狱门</b>：每周票清掉（40 票 / 门，和代练比价）</span></label>
+  </div>
+
+  <div class="check-head reveal" style="margin-top:34px">
+    <h3>圣诞活动期</h3>
+    <span>跟着活动节奏走</span>
+  </div>
+  <div class="checks">
+    <label class="check reveal"><input type="checkbox" data-id="a1"><span class="ct"><b>第一天</b>：直接拉满，之后每天铃铛换材料</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="a2"><span class="ct"><b>折扣自选箱</b>：拿满 7 个，全选最下面 2 件（共 +560 元抗）</span></label>
+    <label class="check reveal"><input type="checkbox" data-id="a3"><span class="ct"><b>别换</b>：130 铃铛换 5 个突破材料，4 破 5 要 3,300</span></label>
+  </div>
+
+  <div class="check-head reveal" id="long" style="margin-top:56px">
+    <h3>长期目标</h3>
+    <span>短期往上走的下一站 · 点一下可以标记完成</span>
+  </div>
+
+  <div class="long">
+    <div class="lg reveal" data-lg="l1">
+      <span class="no">01</span>
+      <div><h4>元抗 7,546 → 9,592 → 1w9</h4><p>短期先补到 9,592；长期往 19,000 走：光之羽拉满、阵法 496+、圣物洗练、冒险能力点满</p></div>
+      <span class="goal numb">19,000<em>元抗</em></span>
+    </div>
+    <div class="lg reveal" data-lg="l2">
+      <span class="no">02</span>
+      <div><h4>护甲 11,629 → 13,625 → 3w</h4><p>短期先补到 13,625（图鉴 +600、阵法、武器、神庙、冒险能力）；长期往 30,000 走</p></div>
+      <span class="goal numb">30,000<em>护甲</em></span>
+    </div>
+    <div class="lg reveal" data-lg="l3">
+      <span class="no">03</span>
+      <div><h4>元穿 5,209 → 7,614（短期）</h4><p>短期就是表里的 7,614，先把这一档补完。1w2 是很远的远期，我自己也没拉到，别当硬指标</p></div>
+      <span class="goal numb">7,614<em>短期</em></span>
+    </div>
+    <div class="lg reveal" data-lg="l4">
+      <span class="no">04</span>
+      <div><h4>神庙 7 孔</h4><p>短期 5 孔，上限 7 孔；喀秋莎、黑魔法、老虎、茶杯都要高突破</p></div>
+      <span class="goal numb">7<em>孔</em></span>
+    </div>
+    <div class="lg reveal" data-lg="l5">
+      <span class="no">05</span>
+      <div><h4>圣物 +5</h4><p>+3 与洗副属性同步推进，直接往 +5 走；神恩优先</p></div>
+      <span class="goal numb">+5<em>圣物</em></span>
+    </div>
+    <div class="lg reveal" data-lg="l6">
+      <span class="no">06</span>
+      <div><h4>阵法远不止 496</h4><p>496 只是起步线：左上右下两条线继续往更高拉，496 之后还有空间</p></div>
+      <span class="goal numb">496<em>只是起点</em></span>
+    </div>
+    <div class="lg reveal" data-lg="l7">
+      <span class="no">07</span>
+      <div><h4>坐骑减伤 40%+</h4><p>走地鸡 / 金闪闪 → 葫芦（元强元韧）→ 隐身马（+100 元穿）/ 大象（+80 元穿）</p></div>
+      <span class="goal numb">40%<em>坐减</em></span>
+    </div>
+    <div class="lg reveal" data-lg="l8">
+      <span class="no">08</span>
+      <div><h4>命座推到元强</h4><p>元穿点完接着元强，再往后需求太多，和战术一桌慢慢嫖</p></div>
+      <span class="goal numb">元强<em>下一档</em></span>
+    </div>
+    <div class="lg reveal" data-lg="l9">
+      <span class="no">09</span>
+      <div><h4>卡牌择一拉满</h4><p>元穿 / 护甲 / 攻击，选一条主线走到底</p></div>
+      <span class="goal numb">满<em>一张</em></span>
+    </div>
+    <div class="lg reveal" data-lg="l10">
+      <span class="no">10</span>
+      <div><h4>元素之魂继续往上</h4><p>先到 200，之后继续点；很吃金币，金币来源要提前准备（可买划算的金币包）</p></div>
+      <span class="goal numb">200<em>起步</em></span>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="sec wrap" id="money">
+  <div class="sec-head reveal">
+    <span class="sec-num">05</span>
+    <h2>节奏与花钱</h2>
+    <p>白嫖的别漏，花钱的别亏</p>
+  </div>
+
+  <div class="rhythm">
+    <div class="rh reveal">
+      <h4><svg class="ico"><use href="#i-clock"/></svg>每天 <span>DAILY</span></h4>
+      <ul>
+        <li>齐射买 4 个<b>绿水滴</b>（翅膀）</li>
+        <li>家园超市换<b>宝珠</b>材料</li>
+        <li><b>神殿龙</b>：神殿票清掉，适当换<b>扫荡券</b></li>
+        <li>竞技商店：近期买<b>胡萝卜</b>拉满坐骑，之后缺啥换啥（元素之魂 / 坐骑经验）</li>
+      </ul>
+    </div>
+    <div class="rh reveal">
+      <h4><svg class="ico"><use href="#i-gem"/></svg>每周 <span>WEEKLY</span></h4>
+      <ul>
+        <li><b>炼狱门</b>（幻晶）：每周票有就清，和代练比价</li>
+        <li>圣物商店换<b>洗练石</b></li>
+        <li>各商店免费金币全换 <em>会很缺金币</em></li>
+        <li>排位商店：衣服<b>一月一套</b></li>
+      </ul>
+    </div>
+    <div class="rh reveal">
+      <h4><svg class="ico"><use href="#i-coin"/></svg>每月 <span>MONTHLY</span></h4>
+      <ul>
+        <li>契约换<b>神庙材料</b></li>
+        <li><b>坐骑包 + 称号</b>必换</li>
+        <li>排位商店衣服一套</li>
+        <li>战术：钻石买 1000 经验</li>
+      </ul>
+    </div>
+    <div class="rh reveal">
+      <h4><svg class="ico"><use href="#i-flag"/></svg>活动期 <span>EVENT</span></h4>
+      <ul>
+        <li>圣诞首日拉满 → 每日铃铛换材料</li>
+        <li>7 个打折自选箱拿满</li>
+        <li>6 元 3 次洗练材料，缺就买</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="money" style="margin-top:18px">
+    <div class="money-box good reveal">
+      <svg class="money-art"><use href="#i-coin" x="0" y="0" width="150" height="150"/></svg>
+      <h3><svg class="ico"><use href="#i-seal"/></svg>值得花</h3>
+      <ul>
+        <li><b>神庙钻石材料</b>：能换的全换，冲 5 孔</li>
+        <li><b>6 元 3 次洗练</b>：不贵，提升高</li>
+        <li><b>契约换神庙材料</b>：每月固定</li>
+        <li><b>圣诞首日拉满</b>：后面才能拿满折扣箱</li>
+        <li><b>金币包</b>：点元素之魂很吃金币，挑不贵且划算的那种买</li>
+        <li><b>炼狱门票（幻晶）</b>：40 票 / 门，比代练价还省</li>
+        <li><b>光之羽</b>：出来就拉满</li>
+        <li><b>宙斯 + 凤凰枪</b>：拉满 +450，看预算</li>
+      </ul>
+    </div>
+    <div class="money-box bad reveal">
+      <svg class="money-art"><use href="#i-coin" x="0" y="0" width="150" height="150"/></svg>
+      <h3><svg class="ico"><use href="#i-flag"/></svg>不值 / 先别花</h3>
+      <ul>
+        <li><b>每日礼包 90</b>：花现金买神庙材料不值</li>
+        <li><b>130 铃铛换 5 个突破材料</b>：4 破 5 要 3,300</li>
+        <li><b>圣物硬氪</b>：+3 和洗练同步做就行，别急</li>
+        <li><b>元穿氪金点</b>：先把坦度提起来</li>
+        <li><b>宝珠材料包</b>：急才买，平时家园超市白嫖</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>补强手册 · <b>先坦度，后穿透</b></span>
+    <span>元抗 <b>7,546→9,592→19,000</b> · 护甲 <b>11,629→13,625→30,000</b> · 元穿 <b>5,209→7,614</b> · 神庙 <b>5→7 孔</b></span>
+  </div>
+</section>
+
+<button class="top-btn" id="topBtn" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* ---------- reveal ---------- */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.1, rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el,i){
+    el.style.transitionDelay = Math.min(i % 7, 6) * 45 + 'ms';
+    io.observe(el);
+  });
+
+  /* ---------- 鼠标光晕 ---------- */
+  var glow = document.getElementById('glow');
+  var gx = 0, gy = 0, tx = 0, ty = 0, raf = null;
+  window.addEventListener('mousemove', function(e){
+    tx = e.clientX; ty = e.clientY; glow.style.opacity = '1';
+    if(!raf) raf = requestAnimationFrame(loop);
+  });
+  function loop(){
+    gx += (tx - gx) * .12; gy += (ty - gy) * .12;
+    glow.style.transform = 'translate(' + gx + 'px,' + gy + 'px)';
+    raf = (Math.abs(tx-gx) > .5 || Math.abs(ty-gy) > .5) ? requestAnimationFrame(loop) : null;
+  }
+
+  /* ---------- 重要性筛选 ---------- */
+  var fBtns = document.querySelectorAll('.filters button');
+  var sysCards = Array.prototype.slice.call(document.querySelectorAll('.sys'));
+  var tiers = Array.prototype.slice.call(document.querySelectorAll('.tier'));
+  fBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      fBtns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var f = b.dataset.f;
+      sysCards.forEach(function(c){
+        c.classList.toggle('hide', !(f === 'all' || c.dataset.p === f));
+      });
+      tiers.forEach(function(t){
+        var vis = t.querySelectorAll('.sys:not(.hide)').length;
+        t.classList.toggle('hide', vis === 0);
+      });
+    });
+  });
+
+  /* ---------- 系统卡片展开 ---------- */
+  sysCards.forEach(function(c){
+    c.addEventListener('click', function(){ c.classList.toggle('open'); });
+  });
+
+  /* ---------- 孔位 / 强化 pips ---------- */
+  document.querySelectorAll('[data-pips] .pip').forEach(function(p){
+    p.addEventListener('click', function(){ p.classList.toggle('on'); });
+  });
+
+  /* ---------- 数值阶梯 ---------- */
+  var LAD = {
+    res:{n:'7,546', s:'9,592', l:'19,000', np:40, sp:50, lp:100,
+         note:'元抗：现在 7,546 → 短期 9,592（+2,046）→ 长期 19,000。短期补口：阵法 290→1,000、冒险能力 160→500、圣物 54→400、防具 506→800、宝珠 374→450、精灵图鉴 120→240、装备图鉴 184→200、幻晶 856→1,000。'},
+    arm:{n:'11,629', s:'13,625', l:'30,000', np:39, sp:45, lp:100,
+         note:'护甲：现在 11,629 → 短期 13,625（+1,996）→ 长期 30,000。短期补口：家园图鉴 66→666、阵法 562→900、武器 712→1,000、神庙 773→1,000、冒险能力 348→500、幻晶 1,458→1,600、命座 288→400、超武 67→175、装备图鉴 251→280。'},
+    pen:{n:'5,209', s:'7,614', l:'12,000+', np:43, sp:63, lp:100,
+         note:'元穿：现在 5,209 → 短期 7,614（+2,405）。1w2 是很远的远期，我自己也没拉到，别当硬指标。短期补口：圣物 419→1,200、战术 480→960、命座 0→300、阵法 200→496、神庙 0→150、宝珠 615→700、卡牌 410→500、幻晶 321→400、装备图鉴 251→280、坐骑 20→100、冒险能力 215→250。'}
+  };
+  var lBtns = document.querySelectorAll('.lad-tabs button');
+  var bar0 = document.getElementById('bar0'), barS = document.getElementById('barS'), barL = document.getElementById('barL');
+  var val0 = document.getElementById('val0'), valS = document.getElementById('valS'), valL = document.getElementById('valL'), ladNote = document.getElementById('ladNote');
+  function drawLad(d){
+    val0.textContent = d.n; valS.textContent = d.s; valL.textContent = d.l; ladNote.textContent = d.note;
+    bar0.style.width = '0%'; barS.style.width = '0%'; barL.style.width = '0%';
+    requestAnimationFrame(function(){
+      bar0.style.width = d.np + '%'; barS.style.width = d.sp + '%'; barL.style.width = d.lp + '%';
+    });
+  }
+  drawLad(LAD.res);
+  lBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      lBtns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      drawLad(LAD[b.dataset.k]);
+    });
+  });
+
+  /* ---------- 明细表筛选 ---------- */
+  var tBtns = document.querySelectorAll('.tabbar button');
+  var tbls = Array.prototype.slice.call(document.querySelectorAll('.tbl'));
+  tBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      tBtns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var t = b.dataset.t;
+      tbls.forEach(function(tb){ tb.classList.toggle('hide', !(t === 'all' || tb.dataset.t === t)); });
+    });
+  });
+
+  /* ---------- 短期清单 ---------- */
+  var KEY = 'growth-plan-v2';
+  var store = {};
+  try{ store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){ store = {}; }
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.check input'));
+  var ring = document.getElementById('ring'), progNav = document.getElementById('progNav'), prog = document.getElementById('prog');
+  var C = 2 * Math.PI * 15;
+  ring.style.strokeDasharray = C.toFixed(1);
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+  function update(){
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    var pct = Math.round(done / boxes.length * 100);
+    prog.textContent = '已完成 ' + done + ' / ' + boxes.length;
+    progNav.textContent = pct + '%';
+    ring.style.strokeDashoffset = (C * (1 - pct / 100)).toFixed(1);
+  }
+  boxes.forEach(function(b){
+    if(store['c_' + b.dataset.id]) b.checked = true;
+    b.addEventListener('change', function(){
+      store['c_' + b.dataset.id] = b.checked; save(); update();
+    });
+  });
+  update();
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; store['c_' + b.dataset.id] = false; });
+    save(); update();
+  });
+
+  /* ---------- 长期目标勾选 ---------- */
+  document.querySelectorAll('.lg').forEach(function(row){
+    var k = 'l_' + row.dataset.lg;
+    if(store[k]) row.classList.add('done');
+    row.addEventListener('click', function(){
+      row.classList.toggle('done');
+      store[k] = row.classList.contains('done'); save();
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', function(){
+    topBtn.classList.toggle('show', window.scrollY > 600);
+  });
+  topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+</script>
+</body>
+</html>
